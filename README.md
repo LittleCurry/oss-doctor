@@ -131,7 +131,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: LittleCurry/oss-doctor@v0.1.0
+      - uses: LittleCurry/oss-doctor@v0.2.0
         with:
           path: .
           fail-under: 70
