@@ -19,7 +19,7 @@ Zero dependencies. Actionable advice. Beautiful reports.
 
 A healthy repository helps people **understand, trust, use, and contribute** to your work. OSS Doctor audits the files and workflows that make that possible, then gives every finding a concrete next step.
 
-It is a local, read-only CLI—not another dashboard you have to configure.
+Local audits work offline. You can also request a separate review of public GitHub metadata.
 
 ```text
 OSS Doctor · ~/code/awesome-project
@@ -82,6 +82,23 @@ oss-doctor
 # The explicit form works too:
 oss-doctor check .
 ```
+
+### Review public GitHub metadata
+
+```bash
+oss-doctor --github LittleCurry/oss-doctor
+```
+
+This standalone command sends the supplied owner and repository name to the
+public GitHub REST API. It makes up to two requests without a token. It checks
+the description, topics, homepage, Discussions and community profile.
+For example, if topics are missing it suggests adding the main language and
+use case in About.
+
+The results have no effect on local scores, badges or CI thresholds. The
+command exits with code 2 if the repository lookup fails. If only the community
+profile is unavailable, it still prints the other findings. If GitHub rate
+limits the requests, try again later.
 
 ### Generate a report for an issue, wiki, or pull request
 
@@ -170,7 +187,7 @@ No linter or test framework installation is required. We target Python 3.9+ and 
 - [x] Console, JSON, Markdown, HTML, and SVG reports
 - [x] Conservative community-file scaffolding
 - [x] Reusable GitHub Action
-- [ ] Remote GitHub metadata checks (description, topics, discussions)
+- [x] Remote GitHub metadata checks (description, topics, discussions)
 - [ ] Custom rules through a simple configuration file
 - [ ] Baseline comparison to track improvements over time
 - [ ] More community health rules based on maintainer feedback

@@ -38,3 +38,12 @@ The scanner limits individual text reads and avoids following symlinked top-leve
 ## JSON schema
 
 JSON output includes a `schema_version`, normalized repository path, score, grade, status counts, and a result array. Each result has `check_id`, `title`, `status`, `message`, `recommendation`, and `weight`. Consumers should tolerate additional fields in future minor versions.
+
+## Optional GitHub metadata
+
+Run `oss-doctor --github OWNER/REPO` separately from the local checks. The
+[repository endpoint](https://docs.github.com/en/rest/repos/repos#get-a-repository)
+provides the description, topics, homepage and Discussions status. The
+[community profile](https://docs.github.com/en/rest/metrics/community#get-community-profile-metrics)
+reports GitHub’s own completeness percentage. Neither result contributes
+points to the local score.
